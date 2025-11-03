@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Musicala · Violín · Nota larga</title>
+  <meta name="description" content="Ejercicio de nota larga para violín con acompañamientos por cuerda, visualizador en vivo y guía de arco con tres velocidades." />
+  <link rel="preload" href="logo.png" as="image" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="site-header">
+    <div class="brand">
+      <img src="logo.png" alt="Logo Musicala" class="logo" />
+      <div class="titles">
+        <h1>Violín · Nota larga</h1>
+        <p class="subtitle">Sonido estable · Control del arco · Punto de contacto</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1) Introducción -->
+    <section class="card" id="introduccion" aria-labelledby="titulo-intro">
+      <h2 id="titulo-intro">¿Qué buscamos con la nota larga?</h2>
+      <p>
+        Este ejercicio fortalece la calidad del sonido y el control del arco. Toca una sola nota por cuerda manteniendo
+        <strong>velocidad constante</strong>, <strong>presión equilibrada</strong> y <strong>punto de contacto</strong>.
+        Respira natural y escucha el timbre: debe sentirse <em>redondo</em> y sin vibraciones indeseadas.
+      </p>
+      <ul class="tips">
+        <li>Arco paralelo al puente.</li>
+        <li>Velocidad lenta y estable.</li>
+        <li>Más peso en cuerdas graves, menos en agudas.</li>
+        <li>Comienzo y cierre suaves, sin golpes.</li>
+      </ul>
+    </section>
+
+    <!-- 2) Acompañamientos por cuerda -->
+    <section class="card" id="ejemplos" aria-labelledby="titulo-ejemplos">
+      <h2 id="titulo-ejemplos">Acompañamientos por cuerda</h2>
+
+      <div class="examples-grid">
+        <article class="example" data-string="1">
+          <h3>Cuerda 1 (E / Mi)</h3>
+          <p class="hint">Brillante; evita exceso de presión.</p>
+          <button class="btn play-with-backing"
+                  data-src="Musicala Violín - Nota larga 1era cuerda.mp3">▶ Reproducir</button>
+        </article>
+
+        <article class="example" data-string="2">
+          <h3>Cuerda 2 (A / La)</h3>
+          <p class="hint">Busca un timbre parejo de inicio a fin.</p>
+          <button class="btn play-with-backing"
+                  data-src="Musicala Violín - Nota larga 2da cuerda.mp3">▶ Reproducir</button>
+        </article>
+
+        <article class="example" data-string="3">
+          <h3>Cuerda 3 (D / Re)</h3>
+          <p class="hint">Timbre medio; arco centrado.</p>
+          <button class="btn play-with-backing"
+                  data-src="Musicala Violín - Nota larga 3ra cuerda.mp3">▶ Reproducir</button>
+        </article>
+
+        <article class="example" data-string="4">
+          <h3>Cuerda 4 (G / Sol)</h3>
+          <p class="hint">Más peso de arco, sonido profundo.</p>
+          <button class="btn play-with-backing"
+                  data-src="Musicala Violín - Nota Larga 4ta cuerda.mp3">▶ Reproducir</button>
+        </article>
+      </div>
+
+      <!-- Reproductor compartido oculto -->
+      <audio id="backing-track" preload="auto" aria-hidden="true"></audio>
+
+      <div style="margin-top:12px">
+        <button id="btn-backing" class="btn btn-outline" type="button" aria-pressed="false" disabled>
+          ⏸️ Pausar
+        </button>
+      </div>
+    </section>
+
+    <!-- 3) Visualizador + Guía de arco -->
+    <section class="card" id="practica" aria-labelledby="titulo-practica">
+      <h2 id="titulo-practica">Visualiza tu estabilidad de sonido</h2>
+      <p>
+        Activa el micrófono para observar tu nota en tiempo real. Cuanto más pareja sea la línea, más estable será tu sonido.
+      </p>
+      <div class="row buttons" style="margin-bottom:8px">
+        <button id="btn-mic" class="btn" type="button">🎤 Activar micrófono</button>
+        <button id="btn-mic-stop" class="btn btn-danger" type="button" disabled>■ Detener micrófono</button>
+      </div>
+
+      <section aria-labelledby="titulo-viz" class="viz-wrap">
+        <h3 id="titulo-viz">Estabilidad del sonido</h3>
+        <p class="hint">Practica sobre el acompañamiento y revisa que la forma no fluctúe demasiado.</p>
+        <canvas id="viz" width="800" height="200" aria-hidden="true"></canvas>
+      </section>
+
+      <!-- Guía de arco visual (3 niveles de velocidad) -->
+      <div id="bow-guide-wrap">
+        <h3>Guía de arco</h3>
+        <p class="hint">Elige la velocidad y sigue la barra: ida y vuelta del arco en 4 tiempos.</p>
+
+        <div class="row" style="justify-content:center; gap:8px; margin-bottom:6px;">
+          <select id="bow-speed" style="padding:8px 12px; border-radius:10px;">
+            <option value="6000">🎵 Suave</option>
+            <option value="4000" selected>🎶 Medio</option>
+            <option value="2500">⚡ Rápido</option>
+          </select>
+          <button id="btn-bow" class="btn" type="button">🎚️ Iniciar guía</button>
+        </div>
+
+        <div id="bow-guide">
+          <div id="bow-progress"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Consejos -->
+    <section class="card" id="consejos" aria-labelledby="titulo-consejos">
+      <h2 id="titulo-consejos">Consejos de práctica</h2>
+      <ol>
+        <li>Cuenta 4 tiempos por arco.</li>
+        <li>Alterna arco entero y medio arco.</li>
+        <li>Concéntrate primero en el inicio limpio; luego en la estabilidad del centro; por último en el cierre suave.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Musicala · Escuela de Artes</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="app.js" defer></script>
+</body>
+</html>
